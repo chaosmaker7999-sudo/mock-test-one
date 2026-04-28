@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Mehul 🌸 — Mock Exam Paper</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Nunito:wght@300;400;500;600;700;800&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Nunito',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:linear-gradient(160deg,#fde8f0 0%,#fce4ec 15%,#f8eaf6 35%,#ede7f6 55%,#e8eaf6 75%,#fce4ec 90%,#fde8f0 100%);
+  color:#3d1a30;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 65% 50% at 10% 15%,rgba(252,168,196,0.3) 0%,transparent 60%),
+    radial-gradient(ellipse 55% 40% at 90% 85%,rgba(206,147,216,0.25) 0%,transparent 55%),
+    radial-gradient(ellipse 45% 55% at 55% 0%,rgba(248,187,208,0.2) 0%,transparent 50%);
+  pointer-events:none;
+  animation:bgpulse 9s ease-in-out infinite alternate;
+}
+@keyframes bgpulse{0%{opacity:0.6;}100%{opacity:1;}}
+
+/* petals */
+.petal-wrap{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.petal{
+  position:absolute;top:-30px;
+  border-radius:60% 40% 60% 40%/50% 60% 40% 50%;
+  animation:fallp linear infinite;
+}
+@keyframes fallp{
+  0%{transform:translateY(-30px) rotate(0deg);opacity:0;}
+  10%{opacity:0.7;}90%{opacity:0.4;}
+  100%{transform:translateY(105vh) rotate(600deg) translateX(50px);opacity:0;}
+}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:rgba(255,182,193,0.15);}
+::-webkit-scrollbar-thumb{background:rgba(233,30,140,0.25);border-radius:10px;}
+
+/* ── wrapper ── */
+#app{position:relative;z-index:10;max-width:860px;margin:0 auto;padding:16px 16px 80px;}
+
+/* ── love stamp corner ── */
+.love-corner{
+  position:fixed;bottom:28px;right:22px;z-index:50;pointer-events:none;
+  font-family:'Dancing Script',cursive;font-size:0.9rem;
+  color:rgba(233,30,140,0.5);text-align:right;line-height:1.7;
+  animation:cornerfloat 4s ease-in-out infinite alternate;
+}
+@keyframes cornerfloat{from{transform:translateY(0) rotate(-1deg);}to{transform:translateY(-7px) rotate(2deg);}}
+
+/* ══════════ LANDING ══════════ */
+#landing{text-align:center;padding:50px 16px 30px;}
+.big-blossom{font-size:3.8rem;display:block;animation:sway 3.5s ease-in-out infinite;filter:drop-shadow(0 4px 18px rgba(233,30,140,0.35));}
+@keyframes sway{0%,100%{transform:rotate(-7deg) scale(1);}50%{transform:rotate(7deg) scale(1.07);}}
+.from-sahil{font-family:'Dancing Script',cursive;font-size:1rem;color:#e91e8c;letter-spacing:0.06em;margin:14px 0 6px;opacity:0.85;}
+.exam-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,5.5vw,3rem);font-weight:300;color:#5d0e3a;line-height:1.2;letter-spacing:0.02em;margin-bottom:6px;}
+.exam-title em{font-style:italic;font-weight:500;background:linear-gradient(135deg,#e91e8c,#9c27b0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.exam-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:#9c4472;opacity:0.9;margin-bottom:28px;}
+
+.landing-card{
+  background:rgba(255,255,255,0.68);backdrop-filter:blur(20px);
+  border:1px solid rgba(233,30,140,0.15);border-radius:28px;
+  padding:30px 36px;margin:0 auto 28px;max-width:540px;
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.08rem;color:#5d0e3a;line-height:1.9;
+  position:relative;
+  box-shadow:0 8px 40px rgba(233,30,140,0.07),inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.landing-card::before{content:'"';position:absolute;top:-16px;left:22px;font-size:2.8rem;color:rgba(233,30,140,0.25);font-family:'Cormorant Garamond',serif;line-height:1;}
+.landing-card::after{content:'🌸';position:absolute;bottom:12px;right:16px;font-size:1.3rem;opacity:0.35;}
+
+.exam-meta{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px;
+}
+.meta-pill{
+  background:rgba(255,255,255,0.65);backdrop-filter:blur(10px);
+  border:1px solid rgba(233,30,140,0.18);border-radius:50px;
+  padding:7px 20px;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;
+  color:#9c4472;
+}
+.meta-pill span{color:#e91e8c;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;margin-left:4px;}
+
+/* ══════════ EXAM BODY ══════════ */
+#exam-body{display:none;}
+
+/* paper header */
+.paper-header{
+  background:rgba(255,255,255,0.72);backdrop-filter:blur(20px);
+  border:1px solid rgba(233,30,140,0.15);border-radius:24px;
+  padding:28px 36px;margin-bottom:24px;text-align:center;
+  box-shadow:0 6px 30px rgba(233,30,140,0.06),inset 0 1px 0 rgba(255,255,255,0.9);
+  position:relative;overflow:hidden;
+}
+.paper-header::before{content:'';position:absolute;top:0;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,#f48fb1,#e91e8c,#ce93d8,#f48fb1,transparent);opacity:0.6;}
+.paper-header::after{content:'';position:absolute;bottom:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(233,30,140,0.3),transparent);}
+.paper-uni{font-family:'Cormorant Garamond',serif;font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:#9c4472;margin-bottom:6px;opacity:0.75;}
+.paper-course{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#5d0e3a;margin-bottom:3px;}
+.paper-detail{font-family:'Nunito',sans-serif;font-size:0.8rem;color:#9c4472;margin-bottom:12px;opacity:0.8;}
+.paper-info-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:'Nunito',sans-serif;font-size:0.8rem;color:#9c4472;font-weight:600;}
+.paper-note{
+  margin-top:14px;padding:12px 16px;
+  background:rgba(255,182,193,0.15);border-radius:12px;
+  border:1px solid rgba(233,30,140,0.12);
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:#7d2455;text-align:left;
+}
+
+/* progress */
+.progress-wrap{background:rgba(255,182,193,0.2);border-radius:50px;height:6px;margin-bottom:28px;overflow:hidden;border:1px solid rgba(233,30,140,0.1);}
+.progress-bar{height:100%;border-radius:50px;background:linear-gradient(90deg,#f48fb1,#e91e8c,#ce93d8);background-size:200%;animation:shimmer 3s linear infinite;transition:width 0.5s ease;box-shadow:0 0 8px rgba(233,30,140,0.4);}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+.progress-label{font-family:'Dancing Script',cursive;font-size:0.85rem;color:#e91e8c;text-align:center;margin-bottom:18px;opacity:0.8;}
+
+/* section header */
+.section-header{
+  background:linear-gradient(135deg,rgba(233,30,140,0.08),rgba(156,39,176,0.06));
+  border:1px solid rgba(233,30,140,0.18);border-radius:16px;
+  padding:14px 22px;margin-bottom:18px;
+  display:flex;align-items:center;gap:12px;
+}
+.section-badge{
+  background:linear-gradient(135deg,#f06292,#e91e8c);color:#fff;
+  border-radius:50px;padding:4px 16px;
+  font-family:'Nunito',sans-serif;font-size:0.72rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;
+  white-space:nowrap;
+}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:#5d0e3a;}
+
+/* question card */
+.q-wrap{
+  background:rgba(255,255,255,0.7);backdrop-filter:blur(18px);
+  border:1px solid rgba(233,30,140,0.12);border-radius:22px;
+  padding:28px 34px;margin-bottom:16px;
+  position:relative;overflow:hidden;
+  box-shadow:0 6px 28px rgba(233,30,140,0.06),inset 0 1px 0 rgba(255,255,255,0.9);
+  animation:cardbloom 0.4s ease both;
+}
+@keyframes cardbloom{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.q-wrap::before{content:'';position:absolute;top:0;left:12%;right:12%;height:1.5px;background:linear-gradient(90deg,transparent,rgba(233,30,140,0.3),transparent);}
+.q-wrap::after{content:'🌸';position:absolute;right:16px;bottom:10px;font-size:1.4rem;opacity:0.06;pointer-events:none;}
+
+.q-label{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.q-num-badge{
+  background:linear-gradient(135deg,rgba(244,143,177,0.25),rgba(206,147,216,0.2));
+  border:1px solid rgba(233,30,140,0.2);border-radius:50px;
+  padding:3px 14px;font-family:'Nunito',sans-serif;font-size:0.7rem;font-weight:800;
+  letter-spacing:0.12em;color:#e91e8c;text-transform:uppercase;
+}
+.q-marks{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.85rem;color:#9c4472;opacity:0.75;margin-left:auto;}
+
+.q-text{font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.75;color:#3d1a30;margin-bottom:18px;font-weight:400;}
+
+/* short answer input */
+.short-input{
+  width:100%;border:1.5px solid rgba(233,30,140,0.18);border-radius:14px;
+  padding:12px 16px;font-family:'Nunito',sans-serif;font-size:0.95rem;color:#3d1a30;
+  background:rgba(255,255,255,0.5);resize:vertical;min-height:70px;
+  transition:border-color 0.2s,box-shadow 0.2s;outline:none;
+  font-weight:500;
+}
+.short-input:focus{border-color:rgba(233,30,140,0.5);box-shadow:0 0 0 3px rgba(233,30,140,0.08);background:rgba(255,255,255,0.8);}
+.short-input::placeholder{color:rgba(156,68,114,0.35);font-style:italic;}
+
+/* long answer input */
+.long-input{
+  width:100%;border:1.5px solid rgba(233,30,140,0.18);border-radius:14px;
+  padding:16px 18px;font-family:'Nunito',sans-serif;font-size:0.95rem;color:#3d1a30;
+  background:rgba(255,255,255,0.5);resize:vertical;min-height:220px;
+  transition:border-color 0.2s,box-shadow 0.2s;outline:none;
+  line-height:1.8;font-weight:400;
+}
+.long-input:focus{border-color:rgba(233,30,140,0.5);box-shadow:0 0 0 3px rgba(233,30,140,0.08);background:rgba(255,255,255,0.8);}
+.long-input::placeholder{color:rgba(156,68,114,0.35);font-style:italic;}
+
+/* OR divider */
+.or-divider{
+  display:flex;align-items:center;gap:14px;margin:20px 0;
+}
+.or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(233,30,140,0.2),transparent);}
+.or-text{font-family:'Dancing Script',cursive;font-size:1.1rem;color:#e91e8c;opacity:0.7;white-space:nowrap;}
+
+/* attempt counter badge */
+.attempt-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,0.6);backdrop-filter:blur(12px);
+  border:1px solid rgba(233,30,140,0.12);border-radius:50px;
+  padding:8px 20px;margin-bottom:20px;
+  box-shadow:0 2px 12px rgba(233,30,140,0.05);
+}
+.attempt-info{font-family:'Nunito',sans-serif;font-size:0.78rem;font-weight:700;color:#9c4472;letter-spacing:0.06em;}
+.attempt-petal{font-size:0.85rem;color:#e91e8c;font-family:'Dancing Script',cursive;}
+
+/* submit btn */
+.submit-wrap{text-align:center;margin-top:32px;}
+.btn-submit{
+  background:linear-gradient(135deg,#f06292,#e91e8c,#ce93d8);
+  color:#fff;border:none;border-radius:50px;
+  padding:16px 52px;font-family:'Nunito',sans-serif;font-size:0.88rem;font-weight:800;
+  letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;
+  box-shadow:0 8px 28px rgba(233,30,140,0.35);
+  transition:all 0.3s ease;position:relative;overflow:hidden;
+}
+.btn-submit::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.15);opacity:0;transition:0.2s;}
+.btn-submit:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(233,30,140,0.45);}
+.btn-submit:hover::after{opacity:1;}
+.btn-submit:active{transform:scale(0.97);}
+.submit-note{font-family:'Dancing Script',cursive;font-size:0.9rem;color:rgba(233,30,140,0.55);margin-top:10px;}
+
+/* ══════════ RESULTS ══════════ */
+#results-body{display:none;}
+.results-header{text-align:center;padding:40px 16px 30px;}
+.result-blossom{font-size:3.5rem;display:block;animation:sway 3s ease-in-out infinite;margin-bottom:12px;}
+.result-from{font-family:'Dancing Script',cursive;font-size:1rem;color:#e91e8c;margin-bottom:8px;opacity:0.85;}
+.result-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,4.5vw,2.5rem);font-weight:300;color:#5d0e3a;font-style:italic;margin-bottom:6px;}
+.result-msg{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:#9c4472;max-width:500px;margin:0 auto 30px;line-height:1.85;}
+
+/* answer reveal section */
+.answer-section{
+  background:rgba(255,255,255,0.7);backdrop-filter:blur(18px);
+  border:1px solid rgba(233,30,140,0.12);border-radius:22px;
+  padding:26px 32px;margin-bottom:16px;
+  box-shadow:0 6px 28px rgba(233,30,140,0.06),inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.answer-section-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:#5d0e3a;
+  margin-bottom:18px;padding-bottom:10px;
+  border-bottom:1px solid rgba(233,30,140,0.12);
+  display:flex;align-items:center;gap:10px;
+}
+.answer-section-title::before{content:'🌸';font-size:1rem;}
+
+.answer-item{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(233,30,140,0.07);}
+.answer-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+
+.q-display{
+  font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:#3d1a30;
+  margin-bottom:10px;line-height:1.6;
+}
+.q-display .q-tag{
+  display:inline-block;background:linear-gradient(135deg,rgba(244,143,177,0.2),rgba(206,147,216,0.15));
+  border:1px solid rgba(233,30,140,0.18);border-radius:50px;
+  padding:2px 10px;font-size:0.68rem;font-weight:800;letter-spacing:0.1em;
+  color:#e91e8c;text-transform:uppercase;margin-right:8px;vertical-align:middle;
+  font-family:'Nunito',sans-serif;
+}
+
+/* her answer */
+.her-answer-box{
+  background:rgba(255,182,193,0.1);border:1px solid rgba(233,30,140,0.15);
+  border-radius:12px;padding:12px 16px;margin-bottom:8px;
+}
+.her-answer-label{font-family:'Nunito',sans-serif;font-size:0.66rem;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;color:#e91e8c;margin-bottom:5px;opacity:0.75;}
+.her-answer-text{font-family:'Nunito',sans-serif;font-size:0.9rem;color:#3d1a30;line-height:1.6;font-style:italic;}
+.her-answer-empty{font-family:'Dancing Script',cursive;font-size:0.9rem;color:rgba(156,68,114,0.4);font-style:italic;}
+
+/* model answer */
+.model-answer-box{
+  background:linear-gradient(135deg,rgba(165,214,167,0.15),rgba(200,230,201,0.1));
+  border:1px solid rgba(76,175,80,0.2);border-radius:12px;padding:12px 16px;
+}
+.model-answer-label{font-family:'Nunito',sans-serif;font-size:0.66rem;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;color:#388e3c;margin-bottom:5px;opacity:0.85;}
+.model-answer-text{font-family:'Nunito',sans-serif;font-size:0.9rem;color:#2e4d30;line-height:1.65;}
+
+/* long answer structure */
+.long-model{
+  background:linear-gradient(135deg,rgba(165,214,167,0.12),rgba(200,230,201,0.08));
+  border:1px solid rgba(76,175,80,0.18);border-radius:12px;padding:16px 20px;
+}
+.long-model-label{font-family:'Nunito',sans-serif;font-size:0.66rem;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;color:#388e3c;margin-bottom:10px;opacity:0.85;}
+.long-model ul{padding-left:18px;margin-top:4px;}
+.long-model ul li{font-family:'Nunito',sans-serif;font-size:0.88rem;color:#2e4d30;line-height:1.75;margin-bottom:3px;}
+.long-model p{font-family:'Nunito',sans-serif;font-size:0.88rem;color:#2e4d30;line-height:1.75;margin-bottom:4px;}
+.long-model strong{color:#1b5e20;font-weight:700;}
+.long-model .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:#33691e;margin-top:8px;padding-left:12px;border-left:2px solid rgba(76,175,80,0.35);}
+
+/* restart */
+.restart-wrap{text-align:center;margin-top:32px;padding-bottom:20px;}
+.btn-restart{
+  background:transparent;border:1.5px solid rgba(233,30,140,0.3);border-radius:50px;
+  padding:13px 38px;font-family:'Nunito',sans-serif;font-size:0.82rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;color:#9c4472;cursor:pointer;
+  transition:all 0.3s;
+}
+.btn-restart:hover{background:rgba(233,30,140,0.06);border-color:rgba(233,30,140,0.6);}
+
+/* buttons */
+.btn-start{
+  background:linear-gradient(135deg,#f06292,#e91e8c,#ce93d8);
+  color:#fff;border:none;border-radius:50px;
+  padding:15px 48px;font-family:'Nunito',sans-serif;font-size:0.85rem;font-weight:800;
+  letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;
+  box-shadow:0 6px 24px rgba(233,30,140,0.3);transition:all 0.3s;
+}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(233,30,140,0.42);}
+
+.hidden{display:none!important;}
+@media(max-width:600px){.q-wrap{padding:18px 16px;}.answer-section{padding:18px 16px;}.paper-header{padding:20px 18px;}}
+</style>
+</head>
+<body>
+
+<div class="petal-wrap" id="petals"></div>
+<div class="love-corner">I love you so much<br/>Mehul 🌸<br/>— Sahil</div>
+
+<div id="app">
+
+  <!-- ══════ LANDING ══════ -->
+  <div id="landing">
+    <div style="text-align:center;padding:50px 16px 30px;">
+      <span class="big-blossom">🌸</span>
+      <div class="from-sahil">~ Crafted by Sahil, with all his love, for Mehul ~</div>
+      <h1 class="exam-title">Mehul's <em>Mock Examination</em></h1>
+      <p class="exam-sub">Indian Economy — B.A./B.Sc. 6th Semester 2026</p>
+    </div>
+
+    <div class="landing-card" style="max-width:540px;margin:0 auto 26px;">
+      <em>Mehul</em>, my love — Sahil made this entire paper just for you.<br/>
+      Attempt every question honestly, on your own.<br/>
+      When you're done, all the answers will bloom for you.<br/>
+      <em>You are going to do beautifully. I love you so much.</em> 🌸
+    </div>
+
+    <div class="exam-meta" style="justify-content:center;">
+      <div class="meta-pill">📋 Questions <span>9 Long + 12 Short</span></div>
+      <div class="meta-pill">⏱ Time <span>3 Hours</span></div>
+      <div class="meta-pill">📝 Max Marks <span>90</span></div>
+      <div class="meta-pill">🌸 Answers <span>After Submission</span></div>
+    </div>
+
+    <div style="text-align:center;margin-top:8px;">
+      <button class="btn-start" onclick="startExam()">🌸 &nbsp; Begin Examination, Mehul</button>
+      <div style="margin-top:10px;font-family:'Dancing Script',cursive;font-size:0.9rem;color:rgba(233,30,140,0.5);">Sahil believes in you 💕</div>
+    </div>
+  </div>
+
+  <!-- ══════ EXAM BODY ══════ -->
+  <div id="exam-body">
+
+    <!-- Paper header -->
+    <div class="paper-header" style="margin-top:16px;">
+      <div class="paper-uni">B.A. / B.Sc. (General) — 6th Semester (2026)</div>
+      <div class="paper-course">ECONOMICS — Indian Economy</div>
+      <div class="paper-detail">Time Allowed: Three Hours &nbsp;|&nbsp; Maximum Marks: 90</div>
+      <div class="paper-info-row">
+        <span>🌸 Attempt FIVE questions total</span>
+        <span>Q.1 is Compulsory</span>
+        <span>ONE from each Unit (II–IV)</span>
+      </div>
+      <div class="paper-note">
+        Note: Attempt any NINE out of twelve short questions in Section A (Q.1). Attempt ONE long question each from Units I, II, III, and IV.
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="attempt-bar">
+      <span class="attempt-info" id="attemptInfo">0 / 5 questions attempted</span>
+      <span class="attempt-petal">🌸 Take your time, Mehul</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+
+    <!-- ── SECTION A ── -->
+    <div class="section-header">
+      <span class="section-badge">Section A</span>
+      <span class="section-title">Compulsory — Attempt any NINE of the following (9 × 2 = 18 marks)</span>
+    </div>
+
+    <div class="q-wrap" id="q1-wrap">
+      <div class="q-label">
+        <span class="q-num-badge">Q. 1</span>
+        <span class="q-marks">18 marks</span>
+      </div>
+      <div class="q-text">Attempt any NINE of the following short answer questions (2 marks each):</div>
+
+      <!-- short sub-questions -->
+      <div id="short-qs">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+
+    <!-- ── UNIT I ── -->
+    <div class="section-header" style="margin-top:28px;">
+      <span class="section-badge">Unit I</span>
+      <span class="section-title">Attempt ONE question (18 marks)</span>
+    </div>
+
+    <div class="q-wrap">
+      <div class="q-label"><span class="q-num-badge">Q. 2</span><span class="q-marks">18 marks</span></div>
+      <div class="q-text">Explain the main features of Indian economy on the eve of independence.</div>
+      <textarea class="long-input" id="ans-q2" placeholder="Write your answer here, Mehul… take your time 🌸" oninput="updateProgress()"></textarea>
+    </div>
+
+    <div class="or-divider"><span class="or-text">~ or ~</span></div>
+
+    <div class="q-wrap">
+      <div class="q-label"><span class="q-num-badge">Q. 3</span><span class="q-marks">18 marks</span></div>
+      <div class="q-text">What is Green Revolution? Critically examine its achievements and shortcomings.</div>
+      <textarea class="long-input" id="ans-q3" placeholder="Write your answer here, Mehul… take your time 🌸" oninput="updateProgress()"></textarea>
+    </div>
+
+    <!-- ── UNIT II ── -->
+    <div class="section-header" style="margin-top:28px;">
+      <span class="section-badge">Unit II</span>
+      <span class="section-title">Attempt ONE question (18 marks)</span>
+    </div>
+
+    <div class="q-wrap">
+      <div class="q-label"><span class="q-num-badge">Q. 4</span><span class="q-marks">18 marks</span></div>
+      <div class="q-text">Discuss the role of small scale industries in the economic development of India. What problems do they face?</div>
+      <textarea class="long-input" id="ans-q4" placeholder="Write your answer here, Mehul… take your time 🌸" oninput="updateProgress()"></textarea>
+    </div>
+
+    <div class="or-divider"><span class="or-text">~ or ~</span></div>
+
+    <div class="q-wrap">
+      <div class="q-label"><span class="q-num-badge">Q. 5</span><span class="q-marks">18 marks</span></div>
+      <div class="q-text">Explain the main defects of public sector enterprises in India. What reforms have been introduced to improve their performance?</div>
+      <textarea class="long-input" id="ans-q5" placeholder="Write your answer here, Mehul… take your time 🌸" oninput="updateProgress()"></textarea>
+    </div>
+
+    <!-- ── UNIT III ── -->
+    <div class="section-header" style="margin-top:28px;">
+      <span class="section-badge">Unit III</span>
+      <span class="section-title">Attempt ONE question (18 marks)</span>
+    </div>
+
+    <div class="q-wrap">
+      <div class="q-label"><span class="q-num-badge">Q. 6</span><span class="q-marks">18 marks</span></div>
+      <div class="q-text">What were the causes of the 1991 economic crisis in India? Explain the main features of the New Economic Policy (LPG) introduced in 1991.</div>
+      <textarea class="long-input" id="ans-q6" placeholder="Write your answer here, Mehul… take your time 🌸" oninput="updateProgress()"></textarea>
+    </div>
+
+    <div class="or-divider"><span class="or-text">~ or ~</span></div>
+
+    <div class="q-wrap">
+      <div class="q-label"><span class="q-num-badge">Q. 7</span><span class="q-marks">18 marks</span></div>
+      <div class="q-text">Describe the recent changes in the composition and direction of India's foreign trade. What are the causes of India's persistent balance of payments deficit?</div>
+      <textarea class="long-input" id="ans-q7" placeholder="Write your answer here, Mehul… take your time 🌸" oninput="updateProgress()"></textarea>
+    </div>
+
+    <!-- ── UNIT IV ── -->
+    <div class="section-header" style="margin-top:28px;">
+      <span class="section-badge">Unit IV</span>
+      <span class="section-title">Attempt ONE question (18 marks)</span>
+    </div>
+
+    <div class="q-wrap">
+      <div class="q-label"><span class="q-num-badge">Q. 8</span><span class="q-marks">18 marks</span></div>
+      <div class="q-text">What are the causes of inflation in India? Explain the monetary and fiscal measures taken by the government to control inflation.</div>
+      <textarea class="long-input" id="ans-q8" placeholder="Write your answer here, Mehul… take your time 🌸" oninput="updateProgress()"></textarea>
+    </div>
+
+    <div class="or-divider"><span class="or-text">~ or ~</span></div>
+
+    <div class="q-wrap">
+      <div class="q-label"><span class="q-num-badge">Q. 9</span><span class="q-marks">18 marks</span></div>
+      <div class="q-text">Critically evaluate the achievements and failures of economic planning in India since 1951.</div>
+      <textarea class="long-input" id="ans-q9" placeholder="Write your answer here, Mehul… take your time 🌸" oninput="updateProgress()"></textarea>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-wrap">
+      <button class="btn-submit" onclick="submitExam()">🌸 &nbsp; Reveal Answers, Sahil!</button>
+      <div class="submit-note">All answers will bloom after you submit 💕</div>
+    </div>
+
+  </div><!-- end exam-body -->
+
+  <!-- ══════ RESULTS ══════ -->
+  <div id="results-body">
+
+    <div class="results-header">
+      <span class="result-blossom">🌸</span>
+      <div class="result-from">~ From Sahil, with infinite love ~</div>
+      <h2 class="result-title">Here are your answers, Mehul</h2>
+      <p class="result-msg" id="resultMsg">You attempted the paper — now let the petals reveal every answer. Compare, learn, and bloom, my love. Sahil is so proud of you. 💕</p>
+    </div>
+
+    <!-- SECTION A ANSWERS -->
+    <div class="answer-section">
+      <div class="answer-section-title">Section A — Short Answer Keys</div>
+      <div id="short-answers-reveal"></div>
+    </div>
+
+    <!-- LONG Q ANSWERS -->
+    <div class="answer-section">
+      <div class="answer-section-title">Unit I — Q.2: Indian Economy on Eve of Independence</div>
+      <div class="answer-item">
+        <div class="her-answer-box"><div class="her-answer-label">Mehul's Answer</div><div id="rev-q2" class="her-answer-text"></div></div>
+        <div class="long-model">
+          <div class="long-model-label">✦ Model Answer Structure</div>
+          <p><strong>Introduction:</strong> India was an underdeveloped, colonial economy in 1947.</p>
+          <ul>
+            <li><strong>Stagnant economy</strong> — per capita income growth only 0.5% per year before independence</li>
+            <li><strong>Backward agriculture</strong> — 70% workforce, low productivity (rice: 710 kg/hectare), fragmented holdings</li>
+            <li><strong>Industrial backwardness</strong> — only consumer goods industry, no heavy/capital goods industries</li>
+            <li><strong>Poor infrastructure</strong> — only 2,100 MW power, 53,596 km railways (built for colonial trade)</li>
+            <li><strong>Low capital formation</strong> — only 6.8% of NDP; low savings and investment</li>
+            <li><strong>Colonial trade pattern</strong> — exported raw materials, imported finished goods; drained wealth</li>
+            <li><strong>Inflation</strong> — price index rose from 125 to 308 (1939–1945)</li>
+            <li><strong>Semi-feudal economy</strong> — zamindari system, exploitation of peasants</li>
+            <li><strong>Partition crisis</strong> — food shortage, raw material disruption, refugee crisis</li>
+            <li><strong>Famines</strong> — Bengal Famine 1943 killed 30 lakh people</li>
+          </ul>
+          <div class="quote">"India was not a poor country, but a country of poor people." — R.P. Dutt</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="answer-section">
+      <div class="answer-section-title">Unit I — Q.3: Green Revolution</div>
+      <div class="answer-item">
+        <div class="her-answer-box"><div class="her-answer-label">Mehul's Answer</div><div id="rev-q3" class="her-answer-text"></div></div>
+        <div class="long-model">
+          <div class="long-model-label">✦ Model Answer Structure</div>
+          <p><strong>Definition:</strong> Significant increase in agricultural output through HYV seeds, fertilisers, irrigation & pesticides. M.S. Swaminathan — Father of Green Revolution in India.</p>
+          <p><strong>Achievements (FIRE):</strong></p>
+          <ul>
+            <li>Food self-sufficiency — production rose from 550 to 3,156 lakh tonnes</li>
+            <li>Import reduction — India became food exporter from importer</li>
+            <li>Rural prosperity — income of farmers rose substantially</li>
+            <li>Employment — more farm workers needed due to multi-cropping</li>
+          </ul>
+          <p><strong>Shortcomings (RUBB):</strong></p>
+          <ul>
+            <li>Regional imbalance — limited to Punjab, Haryana, West UP</li>
+            <li>Unemployment — machinery replaced farm labourers</li>
+            <li>Benefited rich farmers only — poor couldn't afford HYV inputs</li>
+            <li>Bad for environment — chemical fertilisers degraded soil; groundwater depletion</li>
+            <li>Limited to wheat & rice — other crops ignored</li>
+          </ul>
+          <div class="quote">Green Revolution created "islands of prosperity in an ocean of poverty."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="answer-section">
+      <div class="answer-section-title">Unit II — Q.4: Small Scale Industries</div>
+      <div class="answer-item">
+        <div class="her-answer-box"><div class="her-answer-label">Mehul's Answer</div><div id="rev-q4" class="her-answer-text"></div></div>
+        <div class="long-model">
+          <div class="long-model-label">✦ Model Answer Structure</div>
+          <p><strong>Role in Development:</strong></p>
+          <ul>
+            <li>Employment — 11 crore people employed; labour-intensive</li>
+            <li>Export contribution — 48% of India's total exports</li>
+            <li>Industrial output — 45% of total industrial output</li>
+            <li>Equitable distribution — dispersed across rural areas; reduces inequality</li>
+            <li>Low capital requirement — suitable for developing country</li>
+            <li>Entrepreneurship development — promotes local talent</li>
+          </ul>
+          <p><strong>Problems:</strong></p>
+          <ul>
+            <li>Raw material shortage and high costs</li>
+            <li>Marketing difficulties — cannot compete with large firms</li>
+            <li>Lack of finance — banks reluctant to lend</li>
+            <li>Technology obsolescence — outdated equipment</li>
+            <li>Competition from MNCs and large-scale industries</li>
+          </ul>
+          <p><strong>Government Support:</strong> MSE-CDP, TUF scheme, Credit Guarantee Fund Trust</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="answer-section">
+      <div class="answer-section-title">Unit II — Q.5: Public Sector Defects & Reforms</div>
+      <div class="answer-item">
+        <div class="her-answer-box"><div class="her-answer-label">Mehul's Answer</div><div id="rev-q5" class="her-answer-text"></div></div>
+        <div class="long-model">
+          <div class="long-model-label">✦ Model Answer Structure</div>
+          <p><strong>Defects:</strong></p>
+          <ul>
+            <li>Low profitability — many PSUs run at losses</li>
+            <li>Political interference — decisions based on politics not economics</li>
+            <li>Overstaffing and inefficiency — surplus employees, low productivity</li>
+            <li>Delays in projects — cost overruns common</li>
+            <li>Lack of autonomy — managers cannot take independent decisions</li>
+            <li>Poor management — bureaucratic culture</li>
+          </ul>
+          <p><strong>Reforms introduced:</strong></p>
+          <ul>
+            <li>MoU system (1987-88) — performance targets for PSUs</li>
+            <li>VRS (Voluntary Retirement Scheme) — reduce overstaffing</li>
+            <li>Disinvestment — ₹5,64,363 crore raised up to March 2023</li>
+            <li>BRPSE — revival of sick PSUs</li>
+            <li>Example: Air India disinvested to Tata Group</li>
+            <li>Only Railways and Atomic Energy remain fully reserved</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="answer-section">
+      <div class="answer-section-title">Unit III — Q.6: 1991 Crisis & New Economic Policy (LPG)</div>
+      <div class="answer-item">
+        <div class="her-answer-box"><div class="her-answer-label">Mehul's Answer</div><div id="rev-q6" class="her-answer-text"></div></div>
+        <div class="long-model">
+          <div class="long-model-label">✦ Model Answer Structure</div>
+          <p><strong>Causes of 1991 Crisis:</strong></p>
+          <ul>
+            <li>Foreign exchange reserves so low — only 2 weeks of imports left</li>
+            <li>Gold pledged to Bank of England to avoid default</li>
+            <li>NRI withdrawals — panic outflow of funds</li>
+            <li>Gulf War — oil prices rose, remittances fell</li>
+            <li>Fiscal deficit — government spending far exceeded revenue</li>
+          </ul>
+          <p><strong>LPG Framework (C. Rangarajan definition):</strong></p>
+          <ul>
+            <li><strong>Liberalisation</strong> — removed licensing, opened markets, encouraged competition, foreign technology access</li>
+            <li><strong>Privatisation</strong> — disinvestment, increased private participation, improved efficiency; criticism: unemployment in sick units</li>
+            <li><strong>Globalisation</strong> — India's trade share rose from 0.53% to 2.70%, FDI increased, IT sector boomed, MNCs entered; criticism: domestic industry hurt, inequality rose</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="answer-section">
+      <div class="answer-section-title">Unit III — Q.7: Foreign Trade Changes & BOP Deficit</div>
+      <div class="answer-item">
+        <div class="her-answer-box"><div class="her-answer-label">Mehul's Answer</div><div id="rev-q7" class="her-answer-text"></div></div>
+        <div class="long-model">
+          <div class="long-model-label">✦ Model Answer Structure</div>
+          <p><strong>Composition Changes:</strong></p>
+          <ul>
+            <li>Exports: from primary goods → engineering goods (25.7%), gems & jewellery, petroleum products, IT services (40.9%)</li>
+            <li>Imports: petroleum (38.4% of export earnings), gold, machinery, electronic goods</li>
+          </ul>
+          <p><strong>Direction Changes:</strong></p>
+          <ul>
+            <li>UK share collapsed — from 34% to just 2.5%</li>
+            <li>USA — top export destination (18.1%)</li>
+            <li>China — largest import source (15.4%)</li>
+            <li>ASEAN, UAE becoming important partners</li>
+          </ul>
+          <p><strong>Causes of BOP Deficit:</strong></p>
+          <ul>
+            <li>Huge petroleum import bill</li>
+            <li>Gold imports — India largest consumer</li>
+            <li>Slow export growth; foreign competition</li>
+          </ul>
+          <p><strong>Measures:</strong> Export promotion, SEZs, import substitution, currency devaluation</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="answer-section">
+      <div class="answer-section-title">Unit IV — Q.8: Inflation — Causes & Control</div>
+      <div class="answer-item">
+        <div class="her-answer-box"><div class="her-answer-label">Mehul's Answer</div><div id="rev-q8" class="her-answer-text"></div></div>
+        <div class="long-model">
+          <div class="long-model-label">✦ Model Answer Structure</div>
+          <p><strong>Definition:</strong> Sustained rise in general price level; purchasing power of money falls.</p>
+          <p><strong>Causes:</strong></p>
+          <ul>
+            <li>Demand-pull: excess money supply, government deficit spending, rising incomes</li>
+            <li>Cost-push: higher wages, rising oil prices, increased indirect taxes</li>
+            <li>Structural: supply bottlenecks, hoarding, black marketing</li>
+          </ul>
+          <p><strong>Monetary Measures (RBI):</strong></p>
+          <ul>
+            <li>Increase Repo Rate — makes credit costly, reduces borrowing</li>
+            <li>Increase CRR — banks hold more cash, less credit</li>
+            <li>Sell government securities (Open Market Operations)</li>
+          </ul>
+          <p><strong>Fiscal Measures (Government):</strong></p>
+          <ul>
+            <li>Reduce government expenditure</li>
+            <li>Increase direct taxes — reduce disposable income</li>
+            <li>Subsidies on essential commodities</li>
+          </ul>
+          <p><strong>Other:</strong> Improve PDS, control hoarding, increase agricultural production</p>
+          <p><strong>Losers:</strong> Pensioners, savers, lenders. <strong>Gainers:</strong> Borrowers, asset owners</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="answer-section">
+      <div class="answer-section-title">Unit IV — Q.9: Economic Planning — Achievements & Failures</div>
+      <div class="answer-item">
+        <div class="her-answer-box"><div class="her-answer-label">Mehul's Answer</div><div id="rev-q9" class="her-answer-text"></div></div>
+        <div class="long-model">
+          <div class="long-model-label">✦ Model Answer Structure</div>
+          <p><strong>Meaning:</strong> Central authority allocating resources to meet defined objectives over a fixed time period.</p>
+          <p><strong>Planning Commission (1950) → NITI Aayog (2015)</strong></p>
+          <p><strong>Achievements:</strong></p>
+          <ul>
+            <li>National income growth — 0.5% (pre-planning) → 5.1% (planning period)</li>
+            <li>Per capita income — 3% per year average growth</li>
+            <li>Capital formation — 8.7% → 31.4% of GDP</li>
+            <li>Green Revolution — food production 550 → 3,156 lakh tonnes</li>
+            <li>Industrial development — heavy industries, IT sector (>50% world share)</li>
+            <li>Life expectancy — 33 years (1951) → 70 years (2020)</li>
+            <li>Death rate — 40.8 → 6 per thousand</li>
+          </ul>
+          <p><strong>Failures:</strong></p>
+          <ul>
+            <li>Low standard of living — still 148th in per capita income</li>
+            <li>Unemployment — 4.57 crore registered unemployed (2022)</li>
+            <li>Inflation — 6.7% in 2022-23</li>
+            <li>Inequality — top 10% controls 30.6% of national income</li>
+            <li>Regional imbalance — states like Bihar still very poor</li>
+            <li>Inefficient administration</li>
+          </ul>
+          <div class="quote">"Indian planning has been stronger on formulation than on implementation." — Barbara Ward</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="restart-wrap">
+      <div style="font-family:'Dancing Script',cursive;font-size:1.2rem;color:#e91e8c;margin-bottom:16px;opacity:0.8;">
+        Sahil is so proud of you, Mehul 🌸 I love you so much 💕
+      </div>
+      <button class="btn-restart" onclick="restartExam()">🌸 Attempt Again</button>
+    </div>
+
+  </div><!-- end results-body -->
+
+</div><!-- end app -->
+
+<script>
+// Short questions data
+const shortQs = [
+  {id:'i',  q:'Define Green Revolution.',
+   ans:'Green Revolution is the significant increase in agricultural production achieved through HYV seeds, chemical fertilizers, pesticides and improved irrigation. M.S. Swaminathan is the Father of Green Revolution in India.'},
+  {id:'ii', q:'State any two causes of low productivity in Indian agriculture.',
+   ans:'(1) Small and fragmented land holdings — average only 1.08 hectares per family. (2) Inadequate irrigation — only 53% area irrigated; rest dependent on uncertain rainfall.'},
+  {id:'iii',q:'What is the difference between Balance of Trade and Balance of Payments?',
+   ans:'Balance of Trade (BOT) = difference between visible exports and imports (goods only). Balance of Payments (BOP) = BOT + invisible items (services, remittances) + capital account transactions. BOP is more comprehensive.'},
+  {id:'iv', q:'What does ONGC stand for?',
+   ans:"ONGC = Oil and Natural Gas Corporation — India's largest government-owned crude oil and natural gas company. Established in 1956."},
+  {id:'v',  q:'What is disguised unemployment? Give an example.',
+   ans:'Disguised unemployment means more people are employed in a job than actually needed. Example: A farm needing 2 labourers employs 5 — the extra 3 are disguisedly unemployed; removing them would not reduce output.'},
+  {id:'vi', q:'Write any two objectives of IADP.',
+   ans:'(1) To increase crop yield through HYV seeds, fertilizers and modern irrigation. (2) To change the attitude of farmers towards modern agricultural techniques and scientific farming.'},
+  {id:'vii',q:'What is tax-GDP ratio?',
+   ans:"Tax-GDP ratio = (Total tax revenue ÷ GDP) × 100. It measures a government's tax collection efficiency. India's tax-GDP ratio was 17% in 2021-22."},
+  {id:'viii',q:'Define MNC. Give one example.',
+   ans:'MNC (Multinational Corporation) = a company that operates its business activities in more than one country. Example: Coca-Cola (headquartered in USA, operates in India and 200+ countries).'},
+  {id:'ix', q:'What is consumer education?',
+   ans:"Consumer education means teaching buyers about their rights, quality standards, fair prices, and how to protect themselves from exploitation. It empowers consumers to make informed decisions."},
+  {id:'x',  q:'State any two features of New Agricultural Strategy.',
+   ans:'(1) Use of High Yielding Variety (HYV) seeds — especially for wheat and rice crops. (2) Heavy use of chemical fertilizers and expansion of irrigation facilities to support HYV crops.'},
+  {id:'xi', q:'What is absolute poverty?',
+   ans:'Absolute poverty means a person cannot afford the minimum basic necessities of life — food, clothing, shelter, and health. In India, rural monthly expenditure below ₹816 (2011-12 prices) is the poverty line.'},
+  {id:'xii',q:'What is the difference between direct and indirect taxes?',
+   ans:'Direct tax is levied on and paid by the same person — the burden cannot be shifted (e.g., Income Tax, Wealth Tax). Indirect tax is paid by one person but shifted to another — burden falls on consumer (e.g., GST, Customs Duty).'},
+];
+
+function buildShortQs() {
+  const cont = document.getElementById('short-qs');
+  cont.innerHTML = '';
+  shortQs.forEach((sq, idx) => {
+    cont.innerHTML += `
+      <div style="margin-bottom:18px;padding:16px 18px;background:rgba(255,255,255,0.4);border-radius:14px;border:1px solid rgba(233,30,140,0.1);">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:#3d1a30;margin-bottom:10px;line-height:1.6;">
+          <span style="display:inline-block;background:linear-gradient(135deg,rgba(244,143,177,0.2),rgba(206,147,216,0.15));border:1px solid rgba(233,30,140,0.18);border-radius:50px;padding:2px 10px;font-size:0.68rem;font-weight:800;letter-spacing:0.1em;color:#e91e8c;text-transform:uppercase;margin-right:8px;font-family:'Nunito',sans-serif;">(${sq.id})</span>
+          ${sq.q}
+        </div>
+        <textarea class="short-input" id="sq-${sq.id}" placeholder="Your answer, Mehul 🌸" oninput="updateProgress()"></textarea>
+      </div>`;
+  });
+}
+
+function startExam() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('exam-body').style.display = 'block';
+  buildShortQs();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateProgress() {
+  let filled = 0;
+  // count short q filled (at least 3 chars)
+  let shortFilled = 0;
+  shortQs.forEach(sq => {
+    const el = document.getElementById('sq-' + sq.id);
+    if (el && el.value.trim().length > 2) shortFilled++;
+  });
+  if (shortFilled >= 1) filled++; // section A counts as 1
+
+  // long questions
+  ['q2','q3','q4','q5','q6','q7','q8','q9'].forEach(id => {
+    const el = document.getElementById('ans-' + id);
+    if (el && el.value.trim().length > 10) filled++;
+  });
+
+  // cap at 5 for display (1 section A + 4 long)
+  const unitsFilled = ['q2','q3'].some(id => (document.getElementById('ans-'+id)||{}).value?.trim().length > 10) ? 1 : 0;
+  const u2 = ['q4','q5'].some(id => (document.getElementById('ans-'+id)||{}).value?.trim().length > 10) ? 1 : 0;
+  const u3 = ['q6','q7'].some(id => (document.getElementById('ans-'+id)||{}).value?.trim().length > 10) ? 1 : 0;
+  const u4 = ['q8','q9'].some(id => (document.getElementById('ans-'+id)||{}).value?.trim().length > 10) ? 1 : 0;
+  const secA = shortFilled >= 1 ? 1 : 0;
+  const total = secA + unitsFilled + u2 + u3 + u4;
+
+  document.getElementById('attemptInfo').textContent = `${total} / 5 questions attempted`;
+  document.getElementById('progressBar').style.width = `${(total/5)*100}%`;
+}
+
+function submitExam() {
+  // collect all answers and show results
+  // Populate short answer reveals
+  const saDiv = document.getElementById('short-answers-reveal');
+  saDiv.innerHTML = '';
+  shortQs.forEach(sq => {
+    const herAns = (document.getElementById('sq-' + sq.id)||{}).value?.trim() || '';
+    saDiv.innerHTML += `
+      <div class="answer-item">
+        <div class="q-display"><span class="q-tag">(${sq.id})</span>${sq.q}</div>
+        <div class="her-answer-box">
+          <div class="her-answer-label">🌸 Mehul's Answer</div>
+          ${herAns ? `<div class="her-answer-text">${herAns.replace(/\n/g,'<br/>')}</div>` : '<div class="her-answer-empty">Not attempted 🌿</div>'}
+        </div>
+        <div class="model-answer-box">
+          <div class="model-answer-label">✦ Model Answer</div>
+          <div class="model-answer-text">${sq.ans}</div>
+        </div>
+      </div>`;
+  });
+
+  // Populate long answer reveals
+  ['q2','q3','q4','q5','q6','q7','q8','q9'].forEach(id => {
+    const el = document.getElementById('rev-' + id);
+    const srcEl = document.getElementById('ans-' + id);
+    const val = srcEl ? srcEl.value.trim() : '';
+    if (el) {
+      if (val) {
+        el.innerHTML = val.replace(/\n/g,'<br/>');
+      } else {
+        el.className = 'her-answer-empty';
+        el.textContent = 'Not attempted 🌿';
+      }
+    }
+  });
+
+  // set result message based on attempt
+  let attempted = 0;
+  shortQs.forEach(sq => { if((document.getElementById('sq-'+sq.id)||{}).value?.trim().length > 2) attempted++; });
+  ['q2','q3','q4','q5','q6','q7','q8','q9'].forEach(id => {
+    if((document.getElementById('ans-'+id)||{}).value?.trim().length > 10) attempted++;
+  });
+
+  const msgs = [
+    'You attempted the paper — now let the petals reveal every answer. Compare, learn, and bloom, my love. Sahil is so proud of you. 💕',
+    'Every word you wrote is precious, Mehul. Now see the model answers and know how close you were. Sahil believes in you completely. 🌸',
+    'The garden of knowledge blooms most for those who attempt it honestly — and you did. Sahil loves you so, so much. 💕'
+  ];
+  document.getElementById('resultMsg').textContent = msgs[Math.floor(Math.random()*msgs.length)];
+
+  // show results
+  document.getElementById('exam-body').style.display = 'none';
+  document.getElementById('results-body').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  burstPetals();
+}
+
+function restartExam() {
+  document.getElementById('results-body').style.display = 'none';
+  document.getElementById('exam-body').style.display = 'none';
+  document.getElementById('landing').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// petals
+function burstPetals() {
+  const wrap = document.getElementById('petals');
+  for (let i = 0; i < 25; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const sz = 8 + Math.random() * 10;
+      const colors = ['rgba(255,182,193,0.85)','rgba(244,143,177,0.8)','rgba(206,147,216,0.75)','rgba(248,187,208,0.8)'];
+      p.style.cssText = `left:${Math.random()*100}vw;width:${sz}px;height:${sz+4}px;animation-duration:${2+Math.random()*2}s;top:-20px;background:${colors[Math.floor(Math.random()*colors.length)]}`;
+      wrap.appendChild(p);
+      setTimeout(() => p.remove(), 5000);
+    }, i * 80);
+  }
+}
+
+(function initPetals() {
+  const wrap = document.getElementById('petals');
+  const colors = ['rgba(255,182,193,0.7)','rgba(244,143,177,0.65)','rgba(206,147,216,0.6)','rgba(248,187,208,0.7)'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const sz = 7 + Math.random() * 9;
+    p.style.cssText = `left:${Math.random()*100}vw;width:${sz}px;height:${sz+4}px;animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*12}s;background:${colors[Math.floor(Math.random()*colors.length)]}`;
+    wrap.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>
